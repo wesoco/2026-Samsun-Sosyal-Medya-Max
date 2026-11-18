@@ -4,6 +4,7 @@ import { saveUpload } from "@/lib/uploads";
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
+  if (process.env.LEGACY_ADMIN !== "1") return Response.json({ error: "Yönetim Wesoco CRM'e taşındı" }, { status: 410 });
   const session = await currentStaff();
   if (!session?.user || ((session.user as { role?: string }).role !== "ADMIN" && (session.user as { role?: string }).role !== "EDITOR")) {
     return Response.json({ error: "Yetkisiz" }, { status: 401 });

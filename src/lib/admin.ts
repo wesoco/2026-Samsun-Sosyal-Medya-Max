@@ -21,6 +21,8 @@ export async function currentStaff() {
 }
 
 export async function requireStaff() {
+  // yönetim Wesoco CRM'de: eski admin oturumuyla işlem yapılamaz
+  if (process.env.LEGACY_ADMIN !== "1") redirect(process.env.CRM_SITE_URL || "https://crm.wesoco.com/siteler/samsun-sosyal-medya");
   const session = await currentStaff();
   const role = session?.user?.role;
   if (!session?.user || (role !== "ADMIN" && role !== "EDITOR")) {
