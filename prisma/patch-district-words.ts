@@ -4,8 +4,9 @@
  *   npx tsx prisma/patch-district-words.ts
  */
 import { PrismaClient } from "@prisma/client";
+import { createPgAdapter } from "./script-adapter";
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ adapter: createPgAdapter() });
 
 const ADDITIONS: Record<string, string> = {
   ayvacik: `

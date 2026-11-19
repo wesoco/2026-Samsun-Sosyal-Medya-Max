@@ -4,13 +4,14 @@
  * Çalıştır: npm run db:seed-blog-plan
  */
 import { PrismaClient } from "@prisma/client";
+import { createPgAdapter } from "./script-adapter";
 import { BLOG_CONTENT_PLAN } from "./content-plan-blogs";
 import retiredBlogPosts from "../scripts/retired-blog-posts.json";
 
 /** Kardeş sitelerle aynı olduğu için kaldırılan kalıp yazılar yeniden üretilmez */
 const ACTIVE_PLAN = BLOG_CONTENT_PLAN.filter((item) => !(item.slug in retiredBlogPosts));
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ adapter: createPgAdapter() });
 
 const PLACEHOLDER = `<h2>Taslak</h2>
 <p>Bu yazı topical authority planındandır. Yayınlanmadan önce 2000-3500 kelime özgün içerik, SSS, tablo ve iç linklerle doldurulmalıdır. Sahte istatistik veya uydurma yorum eklenmez.</p>

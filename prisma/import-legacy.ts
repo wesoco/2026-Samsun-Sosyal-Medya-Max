@@ -5,8 +5,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { PrismaClient } from "@prisma/client";
+import { createPgAdapter } from "./script-adapter";
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ adapter: createPgAdapter() });
 const ROOT = path.join(process.cwd(), "legacy");
 
 function meta(html: string, name: string) {

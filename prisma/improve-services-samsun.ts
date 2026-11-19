@@ -4,8 +4,9 @@
  * npm run db:improve-services
  */
 import { PrismaClient } from "@prisma/client";
+import { createPgAdapter } from "./script-adapter";
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ adapter: createPgAdapter() });
 
 const SECTION_MARKER = "Samsun'da bu hizmet nasıl uygulanır?";
 

@@ -3,9 +3,10 @@
  * Çalıştır: npm run db:sync-hero
  */
 import { PrismaClient } from "@prisma/client";
+import { createPgAdapter } from "./script-adapter";
 import { DEFAULT_HERO_SLIDES } from "../src/lib/hero-slides";
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ adapter: createPgAdapter() });
 
 const SLIDES = DEFAULT_HERO_SLIDES;
 

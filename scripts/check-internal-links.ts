@@ -3,9 +3,10 @@
  * npm run check:links
  */
 import { PrismaClient } from "@prisma/client";
+import { createPgAdapter } from "../prisma/script-adapter";
 import { paths } from "../src/lib/paths";
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ adapter: createPgAdapter() });
 
 const STATIC_OK = new Set([
   paths.home,

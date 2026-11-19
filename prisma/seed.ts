@@ -1,10 +1,11 @@
 import { PrismaClient } from "@prisma/client";
+import { createPgAdapter } from "./script-adapter";
 import bcrypt from "bcryptjs";
 import { existsSync, readFileSync } from "fs";
 import { join } from "path";
 import { DEFAULT_HERO_SLIDES } from "../src/lib/hero-slides";
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ adapter: createPgAdapter() });
 
 const districts = [
   ["ilkadim", "İlkadım", "Merkez"],

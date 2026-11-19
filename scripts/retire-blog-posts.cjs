@@ -6,12 +6,16 @@
  */
 /* eslint-disable @typescript-eslint/no-require-imports -- standalone konteynerde düz node ile çalışan CommonJS betik */
 const { PrismaClient } = require("@prisma/client");
+const { PrismaPg } = require("@prisma/adapter-pg");
 const retired = require("./retired-blog-posts.json");
 
 async function main() {
   const slugs = Object.keys(retired);
   if (!slugs.length) return;
-  const prisma = new PrismaClient();
+  // Prisma 7: sürücü bağdaştırıcısı zorunlu; 5 sn bağlantı zaman aşımı (Prisma 6 varsayılanı)
+  const prisma = new PrismaClient({
+    adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 5000 }),
+  });
   try {
     const res = await prisma.blogPost.updateMany({
       where: { slug: { in: slugs }, published: true },

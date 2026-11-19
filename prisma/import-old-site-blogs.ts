@@ -11,8 +11,9 @@
  *   OLD_BLOG_SOURCE  (varsayılan: aşağıdaki staging URL)
  */
 import { PrismaClient } from "@prisma/client";
+import { createPgAdapter } from "./script-adapter";
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ adapter: createPgAdapter() });
 
 const DEFAULT_SOURCE = "https://v0so0o884wo4ksckkow4ssc0.wesoco.com";
 const SOURCE = (process.env.OLD_BLOG_SOURCE || DEFAULT_SOURCE).replace(/\/$/, "");

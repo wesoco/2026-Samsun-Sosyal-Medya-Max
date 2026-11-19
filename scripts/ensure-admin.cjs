@@ -10,6 +10,7 @@
  */
 /* eslint-disable @typescript-eslint/no-require-imports -- runner imajında derleme yok, düz CommonJS */
 const { PrismaClient } = require("@prisma/client");
+const { PrismaPg } = require("@prisma/adapter-pg");
 const bcrypt = require("bcryptjs");
 
 const DEFAULT_COST = 12;
@@ -48,7 +49,10 @@ async function main(prisma) {
   console.log(`ensure-admin: ok → ${email}, silinen: ${removed ? removed.count : 0}`);
 }
 
-const prisma = new PrismaClient();
+// Prisma 7: sürücü bağdaştırıcısı zorunlu; 5 sn bağlantı zaman aşımı (Prisma 6 varsayılanı)
+const prisma = new PrismaClient({
+  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 5000 }),
+});
 main(prisma)
   .catch((e) => {
     console.error("ensure-admin başarısız:", e instanceof Error ? e.message : "bilinmeyen hata");

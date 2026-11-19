@@ -3,8 +3,9 @@
  * Çalıştır: npx tsx prisma/seed-seo-blogs.ts
  */
 import { PrismaClient } from "@prisma/client";
+import { createPgAdapter } from "./script-adapter";
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ adapter: createPgAdapter() });
 
 type Faq = { q: string; a: string };
 type Post = {

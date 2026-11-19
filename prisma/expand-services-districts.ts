@@ -5,8 +5,9 @@
  * npm run db:expand-pages
  */
 import { PrismaClient } from "@prisma/client";
+import { createPgAdapter } from "./script-adapter";
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ adapter: createPgAdapter() });
 
 function words(html: string) {
   return html

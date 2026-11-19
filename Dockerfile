@@ -5,7 +5,7 @@ RUN apk add --no-cache libc6-compat openssl
 WORKDIR /app
 
 FROM base AS deps
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json prisma.config.ts ./
 COPY prisma ./prisma
 COPY packages ./packages
 RUN npm ci
@@ -41,12 +41,13 @@ ENV NEXT_PUBLIC_GTM_ID=$NEXT_PUBLIC_GTM_ID
 
 RUN addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs \
-  && npm install -g prisma@6.19.3 \
+  && npm install -g prisma@7.10.1 \
   && mkdir -p /app/uploads \
   && chown -R nextjs:nodejs /app/uploads
 
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/prisma ./prisma
+COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
 COPY --from=builder /app/package.json ./package.json
 
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
@@ -57,6 +58,21 @@ COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
 COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
 
 COPY --from=builder /app/node_modules/bcryptjs ./node_modules/bcryptjs
+# Prisma 7 sürücü bağdaştırıcısı: scripts/ensure-admin.cjs düz node ile @prisma/adapter-pg'yi require ediyor;
+# standalone izlemesi pg paketlerini eksik kopyalıyor (ör. postgres-array), bu yüzden tam halleri kopyalanır.
+COPY --from=builder /app/node_modules/pg ./node_modules/pg
+COPY --from=builder /app/node_modules/pg-pool ./node_modules/pg-pool
+COPY --from=builder /app/node_modules/pg-protocol ./node_modules/pg-protocol
+COPY --from=builder /app/node_modules/pg-types ./node_modules/pg-types
+COPY --from=builder /app/node_modules/pg-connection-string ./node_modules/pg-connection-string
+COPY --from=builder /app/node_modules/pg-int8 ./node_modules/pg-int8
+COPY --from=builder /app/node_modules/pgpass ./node_modules/pgpass
+COPY --from=builder /app/node_modules/split2 ./node_modules/split2
+COPY --from=builder /app/node_modules/postgres-array ./node_modules/postgres-array
+COPY --from=builder /app/node_modules/postgres-bytea ./node_modules/postgres-bytea
+COPY --from=builder /app/node_modules/postgres-date ./node_modules/postgres-date
+COPY --from=builder /app/node_modules/postgres-interval ./node_modules/postgres-interval
+COPY --from=builder /app/node_modules/xtend ./node_modules/xtend
 COPY --from=builder /app/scripts/ensure-admin.cjs ./scripts/ensure-admin.cjs
 COPY --from=builder /app/scripts/retire-blog-posts.cjs ./scripts/retire-blog-posts.cjs
 COPY --from=builder /app/scripts/retired-blog-posts.json ./scripts/retired-blog-posts.json

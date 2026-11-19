@@ -3,8 +3,9 @@
  *   npm run db:seed-cases
  */
 import { PrismaClient } from "@prisma/client";
+import { createPgAdapter } from "./script-adapter";
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ adapter: createPgAdapter() });
 
 type Case = {
   slug: string;

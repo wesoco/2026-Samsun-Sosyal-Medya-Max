@@ -10,7 +10,7 @@ UPLOAD_DIR="${UPLOAD_DIR:-/app/uploads}"
 mkdir -p "$UPLOAD_DIR"
 
 echo "Syncing database schema (prisma db push)..."
-prisma db push --skip-generate
+prisma db push
 
 # Kardeş sitelerle aynı kalıp blog yazılarını yayından kaldır (idempotent)
 node scripts/retire-blog-posts.cjs

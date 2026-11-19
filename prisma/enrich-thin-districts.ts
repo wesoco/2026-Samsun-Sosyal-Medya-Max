@@ -4,8 +4,9 @@
  *   npx tsx prisma/enrich-thin-districts.ts
  */
 import { PrismaClient } from "@prisma/client";
+import { createPgAdapter } from "./script-adapter";
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ adapter: createPgAdapter() });
 
 /** slug → ek HTML bloğu (seed-districts gövdesine append) */
 const EXTRA: Record<string, string> = {
